@@ -1,0 +1,431 @@
+/* Global Map Page Styles */
+.global-map-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.global-map-header {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.global-map-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #fff, #e0f7fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Controls Section */
+.controls-section {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+.control-select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Interactive Map */
+.map-visualization-section {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.map-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+}
+
+.zoom-btn, .reset-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.zoom-btn:hover, .reset-btn:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.interactive-world-map {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.1s ease;
+  user-select: none;
+}
+
+.world-map-background {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+}
+
+.ocean {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  animation: wave 10s ease-in-out infinite;
+}
+
+.continents {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.continent {
+  position: absolute;
+  background: #00b894;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: float 6s ease-in-out infinite;
+}
+
+.continent.north-america {
+  width: 25%;
+  height: 30%;
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.continent.south-america {
+  width: 15%;
+  height: 25%;
+  top: 50%;
+  left: 20%;
+  animation-delay: 1s;
+}
+
+.continent.europe {
+  width: 12%;
+  height: 15%;
+  top: 25%;
+  left: 45%;
+  animation-delay: 2s;
+}
+
+.continent.asia {
+  width: 28%;
+  height: 35%;
+  top: 20%;
+  left: 50%;
+  animation-delay: 0.5s;
+}
+
+.continent.africa {
+  width: 18%;
+  height: 30%;
+  top: 40%;
+  left: 45%;
+  animation-delay: 1.5s;
+}
+
+.continent.australia {
+  width: 10%;
+  height: 15%;
+  top: 65%;
+  left: 75%;
+  animation-delay: 2.5s;
+}
+
+.country-marker {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  transition: all 0.3s ease;
+  border: 3px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.country-marker:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+  z-index: 10;
+}
+
+.country-marker.active {
+  transform: translate(-50%, -50%) scale(1.5);
+  z-index: 15;
+}
+
+.marker-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 2s ease-out infinite;
+}
+
+.marker-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.country-marker:hover .marker-tooltip {
+  opacity: 1;
+}
+
+.selected-country-highlight {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid;
+  transform: translate(-50%, -50%);
+  animation: ripple 3s linear infinite;
+  pointer-events: none;
+}
+
+.map-instructions {
+  text-align: center;
+  margin-top: 20px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Country Information */
+.country-info-section {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.info-card h3, .info-card h4 {
+  margin-bottom: 15px;
+  color: #2d3436;
+}
+
+.main-card {
+  grid-column: span 2;
+}
+
+.country-flag {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.country-details p {
+  margin: 8px 0;
+  color: #636e72;
+}
+
+.aqi-value {
+  font-size: 3rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.aqi-label {
+  font-size: 1rem;
+  margin-left: 5px;
+  opacity: 0.7;
+}
+
+.aqi-status {
+  text-align: center;
+  font-weight: 600;
+  color: #636e72;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.score-bar {
+  width: 100%;
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.facts-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.facts-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+  position: relative;
+  padding-left: 20px;
+}
+
+.facts-card li:before {
+  content: '🌿';
+  position: absolute;
+  left: 0;
+}
+
+.facts-card li:last-child {
+  border-bottom: none;
+}
+
+.demo-notice {
+  text-align: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 40px;
+  backdrop-filter: blur(10px);
+}
+
+/* Animations */
+@keyframes wave {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .global-map-header h1 {
+    font-size: 2rem;
+  }
+  
+  .controls-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  
+  .main-card {
+    grid-column: span 1;
+  }
+  
+  .interactive-world-map {
+    height: 400px;
+  }
+  
+  .map-controls {
+    position: relative;
+    top: auto;
+    right: auto;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+}
